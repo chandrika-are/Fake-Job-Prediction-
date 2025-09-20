@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>About Us - Fake Job Detection</title>
+  </head>
+  <body 
+    style="
+      margin: 0; 
+      font-family: Arial, sans-serif; 
+      background: url('{{ url_for('static', filename='images/about.jpg') }}') no-repeat center center fixed; 
+      background-size: cover;
+      background-attachment: fixed;
+    "
+  >
+    <header
+      class="navbar"
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background-color: #222;
+        color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      "
+    >
+      <div
+        class="logo"
+        style="
+          font-size: 1.8rem;
+          font-weight: bold;
+          letter-spacing: 3px;
+          user-select: none;
+          cursor: default;
+        "
+      >
+        <span style="color: #64ffda">Fake Job</span> Detection
+      </div>
+      <nav style="display: flex; gap: 25px">
+        <a
+          href="/"
+          style="color: rgb(87, 188, 222); text-decoration: none; font-weight: 600"
+          >Home</a
+        >
+        <a
+          href="/about"
+          style="color: #64ffda; text-decoration: none; font-weight: 600"
+          >About Us</a
+        >
+        <a
+          href="/contact"
+          class="contact-button"
+          style="color: white; text-decoration: none; font-weight: 600"
+        >
+          Contact Us
+        </a>
+        <a
+          href="/login"
+          style="
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+          "
+          >Login</a
+        >
+        <a href="/register" style="color: white; text-decoration: none; font-weight: 600; transition: color 0.3s;">Register</a>
+      </nav>
+    </header>
+
+    <main
+      class="content"
+      style="
+        max-width: 800px;
+        margin: 40px auto;
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      "
+    >
+      <h1 style="text-align: center; color: #333">About Us</h1>
+      <p
+        style="
+          font-size: 18px;
+          line-height: 1.6;
+          color: #555;
+          text-align: center;
+        "
+      >
+       We are dedicated to using advanced technology to make the job search process safer and more reliable. Our website focuses on detecting fake job postings by analyzing patterns and data using machine learning techniques. By identifying fraudulent listings, we help protect job seekers from scams and ensure a trustworthy job market for everyone.
+      </p>
+    </main>
+  </body>
+</html>

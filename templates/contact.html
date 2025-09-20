@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Us - Fake Job Detection</title>
+  <script>
+    function showThankYou(event) {
+      event.preventDefault(); // Prevent actual form submission
+      alert("We have received your message. We'll get back to you soon!");
+      document.getElementById("contact-form").reset(); // Optional: reset form
+    }
+  </script>
+</head>
+<body style="
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url('static/images/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+">
+
+  <header class="navbar" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: #222; color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">
+    <div class="logo" style="font-size: 1.8rem; font-weight: bold; letter-spacing: 3px; user-select: none; cursor: default;">
+        <span style="color: #64ffda">Fake Job</span> Detection
+    </div>
+    <nav style="display: flex; gap: 25px;">
+      <a href="/" style="color: white; text-decoration: none; font-weight: 600;">Home</a>
+      <a href="/about" style="color: white; text-decoration: none; font-weight: 600;">About Us</a>
+      <a href="/contact" class="contact-button" style="color: #64ffda; text-decoration: none; font-weight: 600;">Contact Us</a>
+      <a href="/login" style="color: white; text-decoration: none; font-weight: 600;">Login</a>
+      <a href="/register" style="color: white; text-decoration: none; font-weight: 600;">Register</a>
+    </nav>
+  </header>
+
+  <main class="content" style="max-width: 700px; margin: 40px auto; background-color: rgba(255, 255, 255, 0.95); padding: 30px; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
+
+    <!-- Contact Information Section -->
+    <section style="margin-bottom: 40px;">
+      <h1 style="text-align: center; color: #333; margin-bottom: 20px;">Contact Us</h1>
+      <div style="display: flex; flex-direction: column; gap: 10px; color: #444; font-size: 16px;">
+        <p><strong>📞 Phone:</strong> +91 98765 43210</p>
+        <p><strong>📧 Email:</strong> support@fakejobshield.com</p>
+        <p><strong>🐦 Twitter:</strong> <a href="https://twitter.com/FakeJobShield" target="_blank" style="color: #1DA1F2;">@FakeJobShield</a></p>
+        <p><strong>🔗 LinkedIn:</strong> <a href="https://linkedin.com/company/fakejobshield" target="_blank" style="color: #0077b5;">linkedin.com/company/fakejobshield</a></p>
+        <p><strong>🏢 Address:</strong> 123 AI Avenue, Cyber City, Bangalore, India</p>
+      </div>
+    </section>
+
+    <!-- Feedback Form Section -->
+    <h2 style="text-align: center; color: #333;">Feedback</h2>
+    <form id="contact-form" onsubmit="showThankYou(event)" style="display: flex; flex-direction: column; gap: 15px;">
+      <label style="font-weight: bold; color: #444;">Name:</label>
+      <input type="text" required style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;" />
+      
+      <label style="font-weight: bold; color: #444;">Email:</label>
+      <input type="email" required style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;" />
+      
+      <label style="font-weight: bold; color: #444;">Message:</label>
+      <textarea required rows="5" style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+      
+      <button type="submit" style="background-color: #64ffda; color: white; padding: 12px; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer;">
+        Send Message
+      </button>
+    </form>
+  </main>
+
+</body>
+</html>

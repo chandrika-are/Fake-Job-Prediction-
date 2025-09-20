@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <style>
+  /* Container */
+  .analysis-form {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 24px;
+    background: #80b6df;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgb(0 0 0 / 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+  }
+
+  /* Header with tooltip */
+  .input-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .input-header h3 {
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .tooltip {
+    position: relative;
+    cursor: pointer;
+    font-size: 1.3rem;
+    color: #007bff;
+    user-select: none;
+  }
+  .tooltip .tooltiptext {
+    visibility: hidden;
+    width: 230px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 12px;
+    position: absolute;
+    z-index: 1;
+    top: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.9rem;
+  }
+  .tooltip:hover .tooltiptext,
+  .tooltip:focus .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Textarea */
+  textarea#combined_text {
+    width: 100%;
+    min-height: 140px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1.8px solid #ccc;
+    resize: vertical;
+    font-size: 1rem;
+    font-family: inherit;
+    margin-bottom: 15px;
+    transition: border-color 0.3s;
+  }
+  textarea#combined_text:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+
+  /* Divider text */
+  .divider {
+    text-align: center;
+    margin: 12px 0;
+    font-weight: 600;
+    color: #555;
+  }
+
+  /* File input styling */
+  input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 1rem;
+    border: 1.8px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+  input[type="file"]:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+
+  /* Button container to right-align */
+  .corner-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%; /* Optional: ensure full height */
+  width: 100%;  /* Optional: ensure full width */
+}
+
+.animated-button-1 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 28px;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease;
+  box-shadow: 0 4px 12px rgba(70, 130, 180, 0.4);
+  margin-top: 1rem;
+}
+
+.animated-button-1 .text {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.animated-button-1::before {
+  content: "";
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+  z-index: 1;
+}
+
+.animated-button-1:hover {
+  background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+}
+
+.animated-button-1:hover::before {
+  left: 100%;
+}
+
+.animated-button-1:hover .text {
+  transform: translateX(6px);
+}
+
+.green-text {
+  color: #28a745; /* Bootstrap-like green */
+  font-weight: 600;
+}
+
+.red-text {
+  color: #dc3545; /* Bootstrap-like red */
+  font-weight: 600;
+}
+
+.circle-container {
+  width: 100px;
+  height: 100px;
+  margin: 15px auto;
+  position: relative;
+}
+
+.circle-bg,
+.circle-progress {
+  fill: none;
+  stroke-width: 2;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transform: rotate(-90deg);
+transform-origin: 50% 50%;
+
+}
+
+.circle-bg {
+  stroke: #e6e6e6;
+}
+
+.circle-progress {
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s ease;
+  transform: rotate(-90deg);
+transform-origin: 50% 50%;
+
+}
+
+.circle-text {
+  font-size: 0.5rem;
+  font-weight: 700;
+  fill: #ffffff;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero-section">
+      <header class="header">
+        <h1 class="main-title">Job Shield</h1>
+        <p class="subtitle">AI-Powered Job Post Verification System</p>
+      </header>
+
+      <div class="feature-highlights">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="https://cdn-icons-png.flaticon.com/128/16139/16139688.png" />
+          </div>
+          <h4>Real-time Analysis</h4>
+          <p>Instant detection of suspicious patterns</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="https://cdn-icons-png.flaticon.com/128/17672/17672384.png" />
+          </div>
+          <h4>AI-Powered</h4>
+          <p>Advanced machine learning models</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <img src="https://cdn-icons-png.flaticon.com/512/12775/12775100.png" />
+
+        </div><h4>Deep Insights</h4><p>Comprehensive analysis of job post patterns</p>
+      </div>
+        <div class="feature-card"><div class="feature-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/11094/11094214.png" />
+        </div><h4>Fraud Prevention</h4><p>Alert mechanisms for suspicious posts</p></div>
+
+        <div class="feature-card"><div class="feature-icon">
+          <img src="	https://cdn-icons-png.flaticon.com/128/15885/15885587.png" />
+          </div><h4>Accuracy Monitoring</h4><p>High precision in identifying fake jobs</p></div>
+
+        <div class="feature-card"><div class="feature-icon">
+        <img src="https://cdn-icons-png.flaticon.com/128/5230/5230802.png" />
+        </div><h4>Global Coverage</h4><p>Supports job postings from diverse regions</p></div>
+      </div>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <div class="analysis-container">
+        <!-- <form action="/predict" method="post" class="analysis-form">
+          <div class="input-header">
+            <h3>Job Description Analyzer</h3>
+            <div class="tooltip">
+              ℹ️
+              <span class="tooltiptext">Paste job description text to analyze for potential fraud indicators</span>
+            </div>
+          </div>
+          <textarea name="combined_text" placeholder="Paste job description here..." required></textarea>
+          <div class="corner-button">
+            <button class="animated-button">
+              <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+              </svg>
+              <span class="text">Analyze</span>
+              <span class="circle"></span>
+              <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+              </svg>
+            </button>
+          </div>
+        </form> -->
+
+        <!--  <form action="/predict" method="post" enctype="multipart/form-data" class="analysis-form">
+  <div class="input-header">
+    <h3>Job Description Analyzer</h3>
+    <div class="tooltip">
+      ℹ️
+      <span class="tooltiptext">Paste job description or upload a file to analyze for potential fraud indicators</span>
+    </div>
+  </div>
+
+  
+  <textarea name="combined_text" placeholder="Paste job description here..."></textarea>
+
+  
+  <input type="file" name="job_file" accept=".txt,.pdf,.doc,.docx" />
+
+  <div class="corner-button">
+    <button class="animated-button" type="submit">
+      <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+      </svg>
+      <span class="text">Analyze</span>
+      <span class="circle"></span>
+      <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+      </svg>
+    </button>
+  </div>
+</form>-->
+
+<form action="/predict" method="post" enctype="multipart/form-data" class="analysis-form" onsubmit="return validateForm()">
+  <div class="input-header">
+    <h3>Job Description Analyzer</h3>
+    <div class="tooltip" tabindex="0" aria-label="More info about Job Description Analyzer">
+      ℹ️
+      <span class="tooltiptext">Paste job description or upload a CSV file to analyze for potential fraud indicators</span>
+    </div>
+  </div>
+
+  <!-- Textarea input -->
+  <textarea name="combined_text" id="combined_text" placeholder="Paste job description here..."></textarea>
+
+  <div class="divider">Or</div>
+
+  <!-- File upload input -->
+<input type="file" name="job_file" id="job_file" accept=".csv" />
+
+  <div class="corner-button">
+    <button class="animated-button-1" type="submit" aria-label="Analyze Job Description">
+      <span class="text">Analyze</span>
+      <!-- <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+      </svg> -->
+    </button>
+  </div>
+</form>
+
+
+
+        <!-- {% if prediction %}
+        <div class="result-container">
+          <h3 class="result-text {{ 'valid' if 'Legitimate' in prediction else 'invalid' }}">
+            {{ prediction }}
+          </h3>
+          <div class="circular-progress" id="circular-progress">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" class="progress-background" />
+              <circle cx="60" cy="60" r="54" class="progress-circle" id="progress-circle" />
+              <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" class="progress-text" id="progress-text">0%</text>
+            </svg>
+          </div>
+        </div>
+
+        {% if prediction_list %}
+  <div class="result-list">
+    <h3>Analysis Results from Uploaded File:</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Excerpt</th>
+          <th>Prediction</th>
+          <th>Confidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in prediction_list %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ item.text }}</td>
+          <td class="{{ 'valid' if 'Legitimate' in item.result else 'invalid' }}">{{ item.result }}</td>
+          <td>{{ item.confidence }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %} -->
+
+          <!-- {% endif %} -->
+<!-- {% if prediction_list %}
+    <h3>Bulk Predictions</h3>
+    <ul>
+    {% for item in prediction_list %}
+        <li>
+            <strong>{{ item.result }}</strong> (Confidence: {{ item.confidence }}%) — {{ item.text }}
+        </li>
+    {% endfor %}
+    </ul>
+{% elif prediction %}
+    <h3>Prediction: {{ prediction }}</h3>
+    {% if confidence %}
+        <p>Confidence: {{ confidence }}%</p>
+    {% endif %}
+{% endif %} -->
+
+
+{% if prediction_list %}
+    <h3>Bulk Predictions</h3>
+
+    <!-- Chart Container -->
+    <canvas id="resultsChart" width="500" height="100"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const ctx = document.getElementById('resultsChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: {{ labels|tojson }},
+          datasets: [{
+            label: 'Confidence (%)',
+            data: {{ data|tojson }},
+            backgroundColor: {{ colors|tojson }},
+            borderColor: '#333',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `${context.parsed.y}% confidence`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              title: { display: true, text: 'Confidence (%)' }
+            },
+            x: {
+              ticks: {
+                callback: function(value, index, ticks) {
+                  let label = this.getLabelForValue(value);
+                  return label.length > 20 ? label.slice(0, 20) + '…' : label;
+                }
+              }
+            }
+          }
+        }
+      });
+    </script>
+
+    <!-- Text-based Predictions -->
+    <ul>
+    {% for item in prediction_list %}
+        <li>
+            <strong>{{ item.result }}</strong> (Confidence: {{ item.confidence }}%) — {{ item.text }}
+        </li>
+    {% endfor %}
+    </ul>
+
+{% elif prediction %}
+  {% if prediction == 'Fraudulent' %}
+    {% set color = 'red' %}
+  {% else %}
+    {% set color = 'green' %}
+  {% endif %}
+
+  <h3 style="color: {{ color }}; text-align: center;">Prediction: {{ prediction }}</h3>
+  {% if confidence %}
+    <p style="text-align: center;">Confidence: {{ confidence }}%</p>
+
+    <div class="circle-container" style="width: 100px; height: 100px; margin: 0 auto;">
+      <svg width="110" height="110" viewBox="0 0 36 36">
+        <path class="circle-bg"
+          d="M18 2.0845
+             a 15.9155 15.9155 0 0 1 0 31.831
+             a 15.9155 15.9155 0 0 1 0 -31.831"
+          fill="none" stroke="#eee" stroke-width="2"/>
+        <path class="circle-progress"
+          stroke="{{ color }}"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-dasharray="100, 100"
+          stroke-dashoffset="{{ 100 - confidence }}"
+          d="M18 2.0845
+             a 15.9155 15.9155 0 0 1 0 31.831
+             a 15.9155 15.9155 0 0 1 0 -31.831"
+          fill="none"/>
+        <text x="18" y="20.35" text-anchor="middle" font-size="4" fill="{{ color }}">{{ confidence }}%</text>
+      </svg>
+    </div>
+  {% endif %}
+{% endif %}
+
+
+
+
+          <div class="examples-section">
+            <h3 class="examples-title">Example Scenarios</h3>
+            <div class="examples-grid">
+              <div class="example-card legitimate">
+                <div class="card-header">
+                  <div class="status-indicator valid"></div>
+                  <h4>Valid Job Post</h4>
+                </div>
+                <div class="example-content">
+                  <pre id="legit-job">
+Job Title: Senior Java Developer – Enterprise Banking Systems
+Company: HSBC Technology India
+Location: Hyderabad (On-site)
+Salary: ₹20–25 LPA
+Job Type: Full-time
+
+Job Description:
+Join our Banking Platform team at HSBC, where we’re building secure, large-scale, distributed financial applications. We're seeking developers with strong enterprise Java experience to work on mission-critical systems used by millions globally.
+
+Responsibilities:
+
+Design & implement REST APIs using Spring Boot and Hibernate.
+
+Collaborate with DevOps and Security teams to ensure CI/CD and compliance.
+
+Work with React.js frontend on the internal admin panel.
+
+Lead code reviews and architecture discussions.
+
+Required Qualifications:
+
+B.Tech or M.Tech in Computer Science.
+
+5+ years' hands-on Java experience in FinTech or Banking.
+
+Proficient in Spring Boot, React.js, PostgreSQL.
+
+Familiarity with Docker, Kubernetes, and Jenkins.
+
+Benefits:
+
+ESOPs, paid vacation, relocation allowance.
+
+Work from home 2 days/week + home office setup support.
+
+Medical + dental + global travel insurance.
+
+How to Apply:
+Apply via our secure portal: https://careers.hsbc.com
+Note: No 3rd-party recruiters involved.
+                  </pre>
+                </div>
+                <button class="copy-button">
+                  <span>Copy Example</span>
+                  <svg class="copy-icon" viewBox="0 0 24 24">
+                    <path d="M19 21H8V7h11m0-2H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m-3-4H4c-1.1 0-2 .9-2 2v14h2V3h12V1z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="example-card fraudulent">
+                <div class="card-header">
+                  <div class="status-indicator invalid"></div>
+                  <h4>Fraudulent Post</h4>
+                </div>
+                <div class="example-content">
+                  <pre id="fraud-job">
+Job Title: Online Data Entry - Earn $5,000/Week from Home!
+Company: Work From Home Solutions Inc.
+Location: Remote/Work from Anywhere
+Salary: $5,000 per week
+Job Type: Part-time/Full-time
+
+Job Description:
+Make thousands of dollars every week from the comfort of your own home! No experience needed, and no skills required. Simply fill out data entry forms online and get paid instantly.
+
+Requirements:
+
+Must be 18 or older.
+Basic internet connection.
+Willingness to work flexible hours.
+Application Process:
+To apply, simply send your name and contact details to quickhirejobs@gmail.com or message us on WhatsApp at +1234567890. Limited positions available, so act fast!
+
+Note: A small registration fee of $50 is required to process your application.
+                  </pre>
+                </div>
+                <button class="copy-button">
+                  <span>Copy Example</span>
+                  <svg class="copy-icon" viewBox="0 0 24 24">
+                    <path d="M19 21H8V7h11m0-2H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m-3-4H4c-1.1 0-2 .9-2 2v14h2V3h12V1z"/>
+                  </svg>
+                </button>
+              </div>
+              
+            </div>
+            <button class="animated-button-1" type="button" aria-label="Return Home" onclick="window.location.href='/'">
+  <span class="text">Return Home</span>
+</button>
+
+
+          </div>
+        </main>
+      </div>
+
+      <script>
+        // Existing copy button functionality
+        document.querySelectorAll(".copy-button").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const content = e.target
+              .closest(".example-card")
+              .querySelector("pre").textContent;
+            navigator.clipboard.writeText(content);
+      
+            const icon = btn.querySelector(".copy-icon");
+            const span = btn.querySelector("span");
+            span.textContent = "Copied!";
+            icon.style.transform = "scale(1.2)";
+      
+            setTimeout(() => {
+              span.textContent = "Copy Example";
+              icon.style.transform = "scale(1)";
+            }, 2000);
+          });
+        });
+
+        function validateForm() {
+    const text = document.getElementById("combined_text").value.trim();
+    const file = document.getElementById("job_file").files[0];
+
+    if (!text && !file) {
+      alert("Please enter a job description or upload a CSV file.");
+      return false;
+    }
+
+    if (text && file) {
+      alert("Please enter only one: either paste text or upload a file.");
+      return false;
+    }
+
+    return true;
+  }
+      
+        // New logic to update progress percentage
+        const confidence = {{ confidence | default(0) }}; // Example: 85
+        const progressText = document.getElementById("progress-text");
+        if (progressText) {
+          progressText.textContent = confidence + "%";
+        }
+      </script>
+      
+    </body>
+  </html>
